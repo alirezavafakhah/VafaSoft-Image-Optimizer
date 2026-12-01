@@ -1,0 +1,63 @@
+; *** Inno Setup 7 Persian (Farsi) Language File for VafaSoft Image Optimizer Pro ***
+
+[LangOptions]
+LanguageName=فارسی (Persian)
+LanguageID=$0429
+LanguageCodePage=1256
+RightToLeft=yes
+DialogFontName=Tahoma
+DialogFontSize=9
+WelcomeFontName=Tahoma
+WelcomeFontSize=12
+
+[Messages]
+SetupAppTitle=نصب نرم‌افزار
+SetupWindowTitle=نصب - %1
+UninstallAppTitle=حذف نرم‌افزار
+UninstallAppFullTitle=حذف %1
+InformationTitle=اطلاعات
+ConfirmTitle=تأیید
+ErrorTitle=خطا
+SetupLdrStartupMessage=این راهنما %1 را روی سیستم شما نصب می‌کند. آیا مایل به ادامه هستید؟
+ButtonBack=< قبلی
+ButtonNext=بعدی >
+ButtonInstall=نصب
+ButtonOK=تأیید
+ButtonCancel=انصراف
+ButtonFinish=پایان
+ButtonYes=&بله
+ButtonYesToAll=بله برای همه
+ButtonNo=&خیر
+ButtonNoToAll=خیر برای همه
+ButtonAbort=&توقف
+ButtonRetry=&تلاش مجدد
+ButtonIgnore=&نادیده گرفتن
+ButtonBrowse=&مرور...
+ButtonNewFolder=&پوشه جدید
+SelectLanguageTitle=انتخاب زبان نصب
+SelectLanguageLabel=زبان مورد نظر خود را برای مراحل نصب انتخاب کنید:
+WelcomeLabel1=به راهنمای نصب [name] خوش آمدید
+WelcomeLabel2=این برنامه [name/ver] را روی رایانه شما نصب خواهد کرد.%n%nوب‌سایت: ‎https://VafaSoft.ir‎%nشماره تماس: ‎0913 277 2836‎%n%nتوصیه می‌شود پیش از ادامه، سایر برنامه‌های باز را ببندید.
+WizardSelectDir=انتخاب مسیر نصب
+SelectDirDesc=[name] در چه مسیری نصب شود؟
+SelectDirLabel3=برنامه [name] در پوشه زیر نصب خواهد شد.
+SelectDirBrowseLabel=برای ادامه، روی «بعدی» کلیک کنید. اگر مایل به انتخاب پوشه دیگری هستید، روی «مرور» کلیک کنید.
+DiskSpaceMBLabel=حداقل [mb] مگابایت فضای آزاد دیسک مورد نیاز است.
+WizardSelectTasks=انتخاب وظایف اضافی
+SelectTasksDesc=چه وظایف اضافی انجام شود؟
+SelectTasksLabel2=وظایف اضافی مورد نظر هنگام نصب [name] را انتخاب کرده و روی «بعدی» کلیک کنید:
+WizardReady=آماده برای نصب
+ReadyLabel1=برنامه آماده نصب [name] روی رایانه شما است.
+ReadyLabel2a=برای شروع نصب روی «نصب» کلیک کنید یا برای بازبینی تنظیمات روی «قبلی» بزنید.
+ReadyLabel2b=برای شروع نصب روی «نصب» کلیک کنید.
+WizardPreparing=در حال آماده‌سازی نصب
+PreparingDesc=برنامه در حال آماده‌سازی برای نصب [name] روی رایانه شما است.
+WizardInstalling=در حال نصب
+InstallingLabel=لطفاً تا پایان نصب [name] منتظر بمانید.
+FinishedHeadingLabel=پایان نصب [name]
+FinishedLabelNoIcons=نصب [name] روی رایانه شما به پایان رسید.
+FinishedLabel=نصب [name] روی رایانه شما به پایان رسید. می‌توانید برنامه را از طریق میانبرهای ایجادشده اجرا کنید.
+ClickFinish=برای خروج از راهنمای نصب روی «پایان» کلیک کنید.
+RunEntryExec=اجرای %1
+UninstallStatusLabel=لطفاً تا حذف %1 از رایانه خود منتظر بمانید...
+UninstalledAll=%1 با موفقیت از رایانه شما حذف شد.

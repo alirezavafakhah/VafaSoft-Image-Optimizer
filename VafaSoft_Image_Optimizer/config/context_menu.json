@@ -1,0 +1,58 @@
+{
+  "cmd_prefix": "\"C:\\Users\\AVF\\AppData\\Local\\Python\\pythoncore-3.14-64\\pythonw.exe\" \"L:\\Programing\\python\\1404\\Jpeg Compress\\VafaSoft_Image_Optimizer\\main.py\"",
+  "menu_title": "VafaSoft Image Optimizer",
+  "open_title": "Open in VafaSoft Image Optimizer",
+  "icon_path": "L:\\Programing\\python\\1404\\Jpeg Compress\\VafaSoft_Image_Optimizer\\assets\\app_icon.ico",
+  "profiles": [
+    {
+      "id": "archival_hq",
+      "title": "Quick Compress [Archival High Quality (SSIM 0.996)]",
+      "mode": 1
+    },
+    {
+      "id": "jpegmini_auto",
+      "title": "Quick Compress [JpegMini Perceptual Auto]",
+      "mode": 1
+    },
+    {
+      "id": "png_compact",
+      "title": "Quick Compress [PNG Compact (Smart Quantize)]",
+      "mode": 2
+    },
+    {
+      "id": "resize_50_percent",
+      "title": "Quick Compress [Resize 50% (Half Dimensions)]",
+      "mode": 2
+    },
+    {
+      "id": "resize_50_under_200kb",
+      "title": "Quick Compress [Resize 50% + Under 200 KB]",
+      "mode": 2
+    },
+    {
+      "id": "resize_50_under_500kb",
+      "title": "Quick Compress [Resize 50% + Under 500 KB]",
+      "mode": 2
+    },
+    {
+      "id": "telegram_fast",
+      "title": "Quick Compress [Telegram Fast Share]",
+      "mode": 2
+    },
+    {
+      "id": "under_200kb",
+      "title": "Quick Compress [Target Under 200 KB]",
+      "mode": 2
+    },
+    {
+      "id": "under_500kb",
+      "title": "Quick Compress [Target Under 500 KB]",
+      "mode": 2
+    },
+    {
+      "id": "web_balanced",
+      "title": "Quick Compress [Web Balanced (WebP / JPEG)]",
+      "mode": 2
+    }
+  ]
+}

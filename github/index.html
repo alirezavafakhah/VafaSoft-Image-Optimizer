@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VafaSoft Image Optimizer Pro v2.5.0 — Free Perceptual Image Compression Suite</title>
+  <meta name="description" content="VafaSoft Image Optimizer Pro is a 100% free Windows desktop and CLI image compression suite with SSIM perceptual auto-optimization, target-size KB control, interactive split preview, and native C++ Explorer & Directory Opus integration." />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-elevated: #111827;
+      --bg-card: rgba(17, 24, 39, 0.82);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(56, 189, 248, 0.35);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --accent: #0ea5e9;
+      --accent-soft: rgba(14, 165, 233, 0.14);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --code-bg: #0f172a;
+      --shadow: 0 20px 50px rgba(2, 6, 23, 0.5);
+    }
+
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --bg-elevated: #ffffff;
+      --bg-card: rgba(255, 255, 255, 0.92);
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(2, 132, 199, 0.35);
+      --text: #0f172a;
+      --text-muted: #475569;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.1);
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.1);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.1);
+      --code-bg: #f1f5f9;
+      --shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(14, 165, 233, 0.15), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(16, 185, 129, 0.12), transparent 34%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Navigation */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(11, 17, 32, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    html[data-theme="light"] .navbar {
+      background: rgba(248, 250, 252, 0.84);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      box-shadow: 0 6px 18px rgba(14, 165, 233, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.15s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .theme-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 46px;
+      text-align: center;
+    }
+
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+    }
+
+    .pill.free {
+      background: var(--emerald-soft);
+      border-color: rgba(16, 185, 129, 0.38);
+      color: var(--emerald);
+    }
+
+    .pill.version {
+      background: var(--accent-soft);
+      border-color: rgba(14, 165, 233, 0.38);
+      color: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.4vw, 3.3rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #38bdf8, #34d399);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub {
+      max-width: 780px;
+      margin: 0 auto 30px;
+      font-size: 1.08rem;
+      color: var(--text-muted);
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #0ea5e9);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(14, 165, 233, 0.32);
+    }
+
+    .btn-support {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-ghost {
+      background: var(--bg-card);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+    }
+
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-val {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Sections */
+    section {
+      padding: 46px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      max-width: 680px;
+      margin: 0 auto;
+      font-size: 0.98rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 1.1rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card p, .card li {
+      font-size: 0.93rem;
+      color: var(--text-muted);
+    }
+
+    .card ul {
+      padding-left: 18px;
+      margin-top: 8px;
+    }
+
+    .card li + li {
+      margin-top: 6px;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      font-weight: 700;
+      color: var(--text);
+      background: rgba(148, 163, 184, 0.06);
+    }
+
+    td {
+      color: var(--text-muted);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    code, pre {
+      font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    }
+
+    code {
+      background: var(--code-bg);
+      color: var(--accent);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.86em;
+      border: 1px solid var(--border);
+    }
+
+    pre {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      overflow-x: auto;
+      font-size: 0.86rem;
+      color: var(--text);
+      margin-top: 12px;
+    }
+
+    /* Freeware & Crypto Donate Section */
+    .donate-banner {
+      background:
+        linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(14, 165, 233, 0.12)),
+        var(--bg-card);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      border-radius: 20px;
+      padding: 32px 26px;
+      box-shadow: var(--shadow);
+    }
+
+    .free-badge {
+      display: inline-block;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .crypto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .crypto-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .crypto-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .crypto-name {
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .net-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .addr-box {
+      background: var(--code-bg);
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: "Cascadia Code", Consolas, monospace;
+      font-size: 0.8rem;
+      word-break: break-all;
+      color: var(--text);
+      user-select: all;
+    }
+
+    .copy-btn {
+      align-self: flex-start;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border-strong);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .copy-btn.copied {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .placeholder-note {
+      margin-top: 16px;
+      font-size: 0.85rem;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid rgba(245, 158, 11, 0.3);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0 42px;
+      margin-top: 24px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .nav-links {
+        display: none;
+      }
+      .hero {
+        padding-top: 44px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-badge">VS</span>
+        <span>VafaSoft Image Optimizer Pro</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#profiles">Profiles</a>
+        <a href="#install">Installation &amp; CLI</a>
+        <a href="#donate">Support Developer</a>
+      </nav>
+      <button id="themeToggle" class="theme-btn" type="button" aria-label="Toggle color theme">Light / Dark</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="pill-row">
+        <span class="pill version">v2.5.0 Pro Edition</span>
+        <span class="pill free">100% Freeware</span>
+        <span class="pill">Windows 10 / 11 (x64)</span>
+        <span class="pill">PySide6 (Qt 6) + C++ COM DLL</span>
+      </div>
+      <h1>
+        Compress Images Smarter.<br />
+        <span class="gradient-text">Perceptually Lossless &amp; Completely Free.</span>
+      </h1>
+      <p class="hero-sub">
+        <strong>VafaSoft Image Optimizer Pro</strong> is a high-performance desktop and CLI optimization suite
+        combining SSIM perceptual auto-compression (inspired by JpegMini), guaranteed KB target-size export,
+        an image-anchored Before/After split preview, and a native 64-bit C++ Windows Shell Extension for
+        <strong>File Explorer</strong> and <strong>Directory Opus</strong>.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#install">Get Started / Install</a>
+        <a class="btn btn-support" href="#donate">Support the Developer (Crypto)</a>
+        <a class="btn btn-ghost" href="https://VafaSoft.ir" target="_blank" rel="noopener">Visit VafaSoft.ir</a>
+      </div>
+
+      <div class="stats-strip">
+        <div class="stat-box">
+          <div class="stat-val">100% Free</div>
+          <div class="stat-label">No watermarks, no trial limits</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">9+ Formats</div>
+          <div class="stat-label">JPG, PNG, WebP, PSD, TIFF &amp; more</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">10 Presets</div>
+          <div class="stat-label">Built-in + custom TOML profiles</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-val">EN / FA</div>
+          <div class="stat-label">Bilingual LTR &amp; RTL interface</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="section-head">
+        <h2>Core Features &amp; Architecture</h2>
+        <p>Engineered for photographers, web developers, UI designers, and everyday Windows power users.</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-icon">01</div>
+          <h3>Mode 1 — Perceptual SSIM Auto</h3>
+          <p>Maximizes file size reduction with zero visible degradation using multi-region SSIM quality search.</p>
+          <ul>
+            <li>Evaluates global luminance SSIM, 5th-percentile local SSIM, and chrominance (Cb/Cr) SSIM.</li>
+            <li>Automatic edge-density chroma subsampling (<code>4:4:4</code> vs <code>4:2:0</code>).</li>
+            <li>Non-destructive size guarantee prevents bloating already-optimal JPEGs.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">02</div>
+          <h3>Mode 2 — Custom &amp; Target Size</h3>
+          <p>Take exact control over output format, pixel dimensions, tone, and strict kilobyte budgets.</p>
+          <ul>
+            <li>Exports JPEG, WebP, and PNG (lossy adaptive palette quantization with alpha preservation).</li>
+            <li>Guaranteed Target KB mode tries full resolution before smart downscaling.</li>
+            <li>Pre-compression brightness, contrast, sharpness, <strong>Best Auto</strong>, and Lanczos/Bicubic resizing.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">03</div>
+          <h3>Unified Multi-Format Loader</h3>
+          <p>Handles modern web, print, legacy, and layered Adobe Photoshop files cleanly.</p>
+          <ul>
+            <li>Reads <code>.jpg</code>, <code>.jpeg</code>, <code>.png</code>, <code>.webp</code>, <code>.bmp</code>, <code>.tif/.tiff</code>, <code>.pcx</code>, <code>.gif</code>, and <code>.psd</code>.</li>
+            <li>Automatic EXIF orientation correction and matte alpha flattening for JPEG.</li>
+            <li>Normalizes Indexed-8 (<code>P</code>), 1-bit Monochrome (<code>1</code>), CMYK, and Grayscale (<code>L</code>).</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">04</div>
+          <h3>Image-Anchored Split Preview</h3>
+          <p>Inspect compression quality side-by-side without losing your place when zooming in.</p>
+          <ul>
+            <li>Before/After curtain divider anchored directly in <strong>image coordinates</strong>.</li>
+            <li>Cursor-centered zoom &amp; pan, <code>1:1</code> / Fit controls, and crisp pixel mode for indexed art.</li>
+            <li>Non-blocking background preview rendering via <code>QThreadPool</code>.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">05</div>
+          <h3>Explorer &amp; Directory Opus DLL</h3>
+          <p>Compress files directly from your file manager with one right-click.</p>
+          <ul>
+            <li>Native 64-bit C++ COM Shell Extension (<code>VafaSoftShellExt64.dll</code>).</li>
+            <li>Cascading submenu dynamically synced from <code>config/context_menu.json</code>.</li>
+            <li>Single-instance IPC (<code>QLocalServer</code>) batches multi-file selections cleanly.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">06</div>
+          <h3>Batch Queue, Stats &amp; Themes</h3>
+          <p>Designed for fast repetitive workflows with real-time savings tracking.</p>
+          <ul>
+            <li>Drag-and-drop folders, live queue filter, custom suffix/folder/overwrite (<code>.bak</code>) outputs.</li>
+            <li>Atomic lifetime saved-space statistics stored in <code>stats.dat</code> across GUI &amp; CLI.</li>
+            <li>Bilingual <strong>English (LTR)</strong> / <strong>Persian (RTL)</strong> UI with Dark &amp; Light themes and Undo/Redo.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Presets -->
+    <section id="profiles">
+      <div class="section-head">
+        <h2>Built-in TOML Optimization Profiles</h2>
+        <p>Available inside the GUI, headless CLI (<code>--profile</code>), and right-click context submenu.</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Profile ID</th>
+              <th>Strategy</th>
+              <th>Ideal Use Case</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>jpegmini_auto</code></td>
+              <td>Mode 1 Perceptual SSIM (65–96)</td>
+              <td>Everyday photos &amp; archival batches with zero visible loss</td>
+            </tr>
+            <tr>
+              <td><code>archival_hq</code></td>
+              <td>High-quality detail preservation</td>
+              <td>Print-ready &amp; portfolio photography</td>
+            </tr>
+            <tr>
+              <td><code>web_balanced</code></td>
+              <td>Balanced size &amp; visual crispness</td>
+              <td>Websites, blogs, and e-commerce product galleries</td>
+            </tr>
+            <tr>
+              <td><code>telegram_fast</code></td>
+              <td>Lightweight compact export</td>
+              <td>Fast sharing via Telegram, WhatsApp, and messaging apps</td>
+            </tr>
+            <tr>
+              <td><code>under_200kb</code> / <code>under_500kb</code></td>
+              <td>Guaranteed KB target-size engine</td>
+              <td>Portal uploads, government forms, and strict attachment caps</td>
+            </tr>
+            <tr>
+              <td><code>resize_50_percent</code></td>
+              <td>50% scale + balanced compression</td>
+              <td>High-resolution camera/phone shots meant for screen viewing</td>
+            </tr>
+            <tr>
+              <td><code>resize_50_under_200kb</code> / <code>500kb</code></td>
+              <td>50% scale + guaranteed KB limit</td>
+              <td>Heavy high-DPI images constrained by tight upload quotas</td>
+            </tr>
+            <tr>
+              <td><code>png_compact</code></td>
+              <td>PNG adaptive palette quantization</td>
+              <td>UI screenshots, icons, and transparent graphics</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Installation & Usage -->
+    <section id="install">
+      <div class="section-head">
+        <h2>Installation &amp; Quick Start</h2>
+        <p>Install via the signed-free Inno Setup wizard on Windows or launch directly from Python source.</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>Windows Installer (v2.5.0 x64)</h3>
+          <p>
+            Run <code>Setup-Inno/Output/VafaSoft_Image_Optimizer_Pro_Setup_v2.5.0.exe</code>.
+            Includes bilingual English/Persian installation wizards, portable config folder permissions,
+            and automatic <code>HKLM</code> registration of <code>VafaSoftShellExt64.dll</code> for both
+            Windows File Explorer and Directory Opus.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Run &amp; Automate from Source</h3>
+          <p>Requires Python 3.11+ and dependencies from <code>requirements.txt</code>:</p>
+          <pre>pip install -r requirements.txt
+python main.py
+
+# Headless CLI batch compression
+python VafaSoft_Image_Optimizer/main.py --profile under_200kb photo.jpg</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- Freeware & Support Developer -->
+    <section id="donate">
+      <div class="donate-banner">
+        <span class="free-badge">100% Free &amp; Open Access</span>
+        <h2 style="font-size: 1.75rem; margin-bottom: 10px;">Support the Developer</h2>
+        <p style="color: var(--text-muted); max-width: 780px;">
+          <strong>VafaSoft Image Optimizer Pro</strong> is completely free to download and use for personal
+          and commercial workflows. If this application helped you save storage space or speed up your daily tasks,
+          you can support ongoing development with a voluntary cryptocurrency contribution below.
+        </p>
+
+        <!-- TODO: Replace the default placeholder addresses below with your real wallet addresses before publishing on GitHub -->
+        <div class="crypto-grid">
+          <div class="crypto-card">
+            <div class="crypto-header">
+              <div class="crypto-name">Bitcoin (BTC)</div>
+              <span class="net-tag">Mainnet</span>
+            </div>
+            <!-- REPLACE_BTC_ADDRESS -->
+            <div class="addr-box" id="addr-btc">bc1qREPLACE_WITH_YOUR_BITCOIN_BTC_ADDRESS</div>
+            <button class="copy-btn" type="button" data-copy-target="addr-btc">Copy BTC Address</button>
+          </div>
+
+          <div class="crypto-card">
+            <div class="crypto-header">
+              <div class="crypto-name">Tether (USDT)</div>
+              <span class="net-tag">TRC-20 (Tron)</span>
+            </div>
+            <!-- REPLACE_USDT_TRC20_ADDRESS -->
+            <div class="addr-box" id="addr-usdt-trc20">TREPLACE_WITH_YOUR_USDT_TRC20_ADDRESS</div>
+            <button class="copy-btn" type="button" data-copy-target="addr-usdt-trc20">Copy USDT (TRC-20)</button>
+          </div>
+
+          <div class="crypto-card">
+            <div class="crypto-header">
+              <div class="crypto-name">Tether (USDT)</div>
+              <span class="net-tag">ERC-20 (Ethereum)</span>
+            </div>
+            <!-- REPLACE_USDT_ERC20_ADDRESS -->
+            <div class="addr-box" id="addr-usdt-erc20">0xREPLACE_WITH_YOUR_USDT_ERC20_ADDRESS</div>
+            <button class="copy-btn" type="button" data-copy-target="addr-usdt-erc20">Copy USDT (ERC-20)</button>
+          </div>
+
+          <div class="crypto-card">
+            <div class="crypto-header">
+              <div class="crypto-name">Ethereum (ETH)</div>
+              <span class="net-tag">ERC-20 Mainnet</span>
+            </div>
+            <!-- REPLACE_ETH_ADDRESS -->
+            <div class="addr-box" id="addr-eth">0xREPLACE_WITH_YOUR_ETHEREUM_ETH_ADDRESS</div>
+            <button class="copy-btn" type="button" data-copy-target="addr-eth">Copy ETH Address</button>
+          </div>
+        </div>
+
+        <div class="placeholder-note">
+          <strong>Maintainer Reminder:</strong> Before publishing this page live on GitHub, replace the
+          placeholder wallet addresses above (<code>addr-btc</code>, <code>addr-usdt-trc20</code>,
+          <code>addr-usdt-erc20</code>, <code>addr-eth</code>) with your actual addresses.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <strong>VafaSoft Image Optimizer Pro v2.5.0</strong> &mdash; Developed by
+        <strong>Eng. Alireza Vafakhah</strong>
+      </div>
+      <div class="footer-links">
+        <a href="https://VafaSoft.ir" target="_blank" rel="noopener">VafaSoft.ir</a>
+        <a href="mailto:AliReza.Vafakhah69@gmail.com">AliReza.Vafakhah69@gmail.com</a>
+        <a href="https://wa.me/989132772836" target="_blank" rel="noopener">WhatsApp: +989132772836</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+
+      toggleBtn.addEventListener("click", function () {
+        const current = root.getAttribute("data-theme") || "dark";
+        const next = current === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        toggleBtn.textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+      });
+      toggleBtn.textContent = "Light Mode";
+
+      document.querySelectorAll(".copy-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const targetId = btn.getAttribute("data-copy-target");
+          const targetEl = document.getElementById(targetId);
+          if (!targetEl) return;
+
+          const text = targetEl.textContent.trim();
+          const originalLabel = btn.textContent;
+
+          function showCopied() {
+            btn.classList.add("copied");
+            btn.textContent = "Copied!";
+            setTimeout(function () {
+              btn.classList.remove("copied");
+              btn.textContent = originalLabel;
+            }, 1800);
+          }
+
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(showCopied).catch(function () {
+              fallbackCopy(text);
+              showCopied();
+            });
+          } else {
+            fallbackCopy(text);
+            showCopied();
+          }
+        });
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    })();
+  </script>
+</body>
+</html>

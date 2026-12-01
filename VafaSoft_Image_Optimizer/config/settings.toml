@@ -1,0 +1,54 @@
+[general]
+language = "en"
+theme = "light"
+active_mode = 2
+active_profile = "jpegmini_auto"
+saved_unit = "auto"
+last_open_file_dir = "C:\\Users\\AVF\\Desktop\\New folder (4)"
+last_open_folder_dir = "C:/Users/AVF/Desktop"
+window_width = 1834
+window_height = 1087
+window_x = 562
+window_y = 124
+maximized = false
+last_open_dir = "C:/Users/AVF/Desktop"
+last_window_geometry = ""
+last_window_state = ""
+
+[output]
+output_mode = "source_suffix"
+suffix = "_opt"
+custom_dir = "C:/Users/AVF/Desktop/New folder (4)"
+create_backup = true
+matte_color = "#FFFFFF"
+
+[mode1]
+ssim_threshold = 0.992
+min_quality = 65
+max_quality = 100
+chroma_subsampling = "auto"
+progressive = true
+optimize = true
+strip_metadata = true
+
+[mode2]
+format = "JPEG"
+quality = 44
+target_size_enabled = false
+target_size_kb = 400
+chroma_subsampling = "4:2:0"
+progressive = true
+strip_metadata = true
+brightness = 0
+contrast = 4
+sharpness = 8
+enable_resize = true
+resize_type = "exact"
+width = 507
+height = 495
+percentage = 80
+percentage_w = 80
+percentage_h = 80
+max_edge = 507
+keep_aspect_ratio = true
+resampling = "Lanczos"

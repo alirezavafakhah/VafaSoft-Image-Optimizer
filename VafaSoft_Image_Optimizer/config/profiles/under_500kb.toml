@@ -1,0 +1,25 @@
+name = "Target Under 500 KB"
+name_fa = "کاهش حجم به کمتر از ۵۰۰ کیلوبایت"
+description = "Auto-calculate quality (and downscale only if needed) to keep output under 500 KB"
+description_fa = "محاسبه خودکار کیفیت برای رساندن حجم فایل به کمتر از ۵۰۰ کیلوبایت"
+mode = 2
+format = "JPEG"
+quality = 85
+target_size_enabled = true
+target_size_kb = 500
+brightness = 0
+contrast = 0
+sharpness = 0
+enable_resize = false
+resize_type = "max_edge"
+width = 1920
+height = 1080
+percentage = 100
+max_edge = 1920
+keep_aspect_ratio = true
+resampling = "Lanczos"
+chroma_subsampling = "4:2:0"
+progressive = true
+optimize = true
+strip_metadata = true
+

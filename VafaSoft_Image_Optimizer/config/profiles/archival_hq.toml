@@ -1,0 +1,15 @@
+name = "Archival High Quality (SSIM 0.996)"
+name_fa = "کیفیت آرشیوی بالا (حفظ متادیتا و رنگ)"
+description = "Ultra-high perceptual fidelity (SSIM >= 0.996, 4:4:4 chroma) preserving EXIF & ICC color profile"
+description_fa = "فشرده‌سازی بسیار ملایم با حفظ کامل جزئیات، پروفایل رنگ و اطلاعات EXIF"
+mode = 1
+format = "JPEG"
+ssim_threshold = 0.996
+min_quality = 80
+max_quality = 98
+chroma_subsampling = "4:4:4"
+progressive = true
+optimize = true
+strip_metadata = false
+enable_resize = false
+

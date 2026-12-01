@@ -1,0 +1,14 @@
+name = "JpegMini Perceptual Auto"
+name_fa = "بهینه‌سازی ادراکی خودکار (JpegMini)"
+description = "Maximum file size reduction with virtually zero perceptible visual loss (SSIM >= 0.992)"
+description_fa = "حداکثر کاهش حجم بدون افت کیفیت بصری قابل تشخیص با الگوریتم SSIM"
+mode = 1
+format = "JPEG"
+ssim_threshold = 0.992
+min_quality = 65
+max_quality = 96
+chroma_subsampling = "auto"
+progressive = true
+optimize = true
+strip_metadata = true
+enable_resize = false

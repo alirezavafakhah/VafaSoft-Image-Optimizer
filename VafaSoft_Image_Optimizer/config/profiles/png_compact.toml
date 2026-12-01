@@ -1,0 +1,25 @@
+name = "PNG Compact (Smart Quantize)"
+name_fa = "فشرده‌سازی هوشمند PNG (با حفظ شفافیت)"
+description = "Reduces PNG size up to 70% using adaptive palette quantization while preserving alpha transparency"
+description_fa = "کاهش چشمگیر حجم فایل‌های PNG با کوانتیزاسیون هوشمند پالت و حفظ شفافیت"
+mode = 2
+format = "PNG"
+quality = 75
+target_size_enabled = false
+target_size_kb = 0
+brightness = 0
+contrast = 0
+sharpness = 0
+enable_resize = false
+resize_type = "max_edge"
+width = 1920
+height = 1080
+percentage = 100
+max_edge = 1920
+keep_aspect_ratio = true
+resampling = "Lanczos"
+chroma_subsampling = "4:4:4"
+progressive = false
+optimize = true
+strip_metadata = true
+

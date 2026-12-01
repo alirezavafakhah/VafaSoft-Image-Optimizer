@@ -1,0 +1,27 @@
+name = "Resize 50% + Under 200 KB"
+name_fa = "ابعاد ۵۰٪ + حجم زیر ۲۰۰ کیلوبایت"
+description = "Reduces width & height by 50% and fits output under 200 KB"
+description_fa = "کاهش ۵۰ درصدی عرض و طول همراه با کاهش حجم به کمتر از ۲۰۰ کیلوبایت"
+mode = 2
+format = "JPEG"
+quality = 80
+target_size_enabled = true
+target_size_kb = 200
+brightness = 0
+contrast = 0
+sharpness = 0
+enable_resize = true
+resize_type = "percentage"
+width = 1920
+height = 1080
+percentage = 50
+percentage_w = 50
+percentage_h = 50
+max_edge = 1920
+keep_aspect_ratio = true
+resampling = "Lanczos"
+chroma_subsampling = "4:2:0"
+progressive = true
+optimize = true
+strip_metadata = true
+
