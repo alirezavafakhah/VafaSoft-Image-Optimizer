@@ -1,0 +1,1 @@
+# VafaSoft-Image-Optimizer-
